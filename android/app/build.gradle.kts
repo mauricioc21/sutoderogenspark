@@ -38,12 +38,11 @@ android {
     // ✅ CRITICAL: Configure signing with release keystore
     signingConfigs {
         create("release") {
-            // Codemagic CI environment variables
-            storeFile = System.getenv("CM_KEYSTORE_PATH")?.let { file(it) }
-                ?: file("../../sutodero-release.jks")
-            storePassword = System.getenv("CM_KEYSTORE_PASSWORD") ?: "Perro2011"
-            keyAlias = System.getenv("CM_KEY_ALIAS") ?: "sutodero"
-            keyPassword = System.getenv("CM_KEYSTORE_PASSWORD") ?: "Perro2011"
+            // Use local keystore file
+            storeFile = file("../release-key.jks")
+            storePassword = "Perro2011"
+            keyAlias = "sutodero"
+            keyPassword = "Perro2011"
         }
     }
 
